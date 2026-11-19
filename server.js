@@ -3,7 +3,11 @@ const http = require('http');
 const path = require('path');
 const crypto = require('crypto');
 const { Server } = require('socket.io');
-const WORD_PAIRS = require('./words');
+const { CATEGORIES } = require('./words');
+
+const CATEGORY_IDS = CATEGORIES.map((c) => c.id);
+const CATEGORY_LIST = CATEGORIES.map(({ id, name, emoji, pairs }) => ({ id, name, emoji, count: pairs.length }));
+const TOTAL_PAIRS = CATEGORIES.reduce((n, c) => n + c.pairs.length, 0);
 
 const PORT = process.env.PORT || 3000;
 const MAX_PLAYERS = 20;
@@ -82,7 +86,7 @@ function createRoom() {
     code: makeCode(),
     hostId: null,
     players: new Map(), // id -> player
-    settings: { impostors: 1, mrWhite: 0, impostorsKnow: false, rounds: 3 },
+    settings: { impostors: 1, mrWhite: 0, impostorsKnow: false, rounds: 3, categories: [...CATEGORY_IDS] },
     phase: 'lobby', // lobby | reveal | discussion | vote | whiteGuess | end
     messages: [],
     pair: null, // { civil, impostor }
@@ -153,17 +157,27 @@ function validateSettings(count, s) {
   if (count < 3) return 'Il faut au moins 3 joueurs.';
   if (bad < 1) return 'Il faut au moins un imposteur ou un Mr White.';
   if (count - bad <= bad) return 'Il faut plus de civils que d\'imposteurs + Mr White.';
+  if (!s.categories.length) return 'Choisis au moins une catégorie de mots.';
   return null;
 }
 
+const pairKey = ([a, b]) => [normalize(a), normalize(b)].sort().join('|');
+
 function pickPair(room) {
-  if (room.usedPairs.size >= WORD_PAIRS.length) room.usedPairs.clear();
-  let idx;
-  do {
-    idx = crypto.randomInt(WORD_PAIRS.length);
-  } while (room.usedPairs.has(idx));
-  room.usedPairs.add(idx);
-  const [a, b] = WORD_PAIRS[idx];
+  // paires des catégories choisies, sans doublons
+  const pool = new Map();
+  for (const c of CATEGORIES) {
+    if (!room.settings.categories.includes(c.id)) continue;
+    for (const pair of c.pairs) pool.set(pairKey(pair), pair);
+  }
+  let keys = [...pool.keys()].filter((k) => !room.usedPairs.has(k));
+  if (!keys.length) {
+    for (const k of pool.keys()) room.usedPairs.delete(k);
+    keys = [...pool.keys()];
+  }
+  const key = keys[crypto.randomInt(keys.length)];
+  room.usedPairs.add(key);
+  const [a, b] = pool.get(key);
   return crypto.randomInt(2) ? { civil: a, impostor: b } : { civil: b, impostor: a };
 }
 
@@ -337,7 +351,7 @@ function publicState(room, me) {
     round: room.round,
     gameOver: isGameOver(room),
     points: POINTS,
-    wordCount: WORD_PAIRS.length,
+    categories: CATEGORY_LIST,
   };
 }
 
@@ -436,6 +450,9 @@ io.on('connection', (socket) => {
       mrWhite: clampInt(s.mrWhite, 0, 9),
       impostorsKnow: !!s.impostorsKnow,
       rounds: clampInt(s.rounds, 1, 20),
+      categories: Array.isArray(s.categories)
+        ? CATEGORY_IDS.filter((id) => s.categories.includes(id))
+        : room.settings.categories,
     };
     broadcast(room);
   });
@@ -577,5 +594,5 @@ setInterval(() => {
 }, 60_000);
 
 server.listen(PORT, () => {
-  console.log(`Imposteur en ligne sur le port ${PORT} (${WORD_PAIRS.length} paires de mots)`);
+  console.log(`Imposteur en ligne sur le port ${PORT} (${TOTAL_PAIRS} paires de mots, ${CATEGORIES.length} catégories)`);
 });

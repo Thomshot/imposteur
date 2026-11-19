@@ -201,6 +201,18 @@ document.querySelectorAll('.stepper button').forEach((btn) => {
     socket.emit('settings', s);
   };
 });
+function setCategories(ids) {
+  socket.emit('settings', { ...state.settings, categories: ids });
+}
+$('#categories').onclick = (e) => {
+  const btn = e.target.closest('[data-cat]');
+  if (!btn || !state.isHost) return;
+  const id = btn.dataset.cat;
+  const cur = state.settings.categories;
+  setCategories(cur.includes(id) ? cur.filter((c) => c !== id) : [...cur, id]);
+};
+$('#cat-all').onclick = () => setCategories(state.categories.map((c) => c.id));
+$('#cat-none').onclick = () => setCategories([]);
 $('#impostors-know').onchange = (e) => socket.emit('settings', { ...state.settings, impostorsKnow: e.target.checked });
 
 $('#btn-start').onclick = () => socket.emit('start');
@@ -227,11 +239,20 @@ function renderLobby() {
   $('#impostors-know').checked = s.impostorsKnow;
   $('#impostors-know').disabled = !state.isHost;
 
+  const selected = new Set(s.categories);
+  const pairs = state.categories.filter((c) => selected.has(c.id)).reduce((n, c) => n + c.count, 0);
+  $('#cat-count').textContent = `(${selected.size}/${state.categories.length} · ${pairs} paires)`;
+  $('#categories').innerHTML = state.categories.map((c) => `
+    <button class="cat ${selected.has(c.id) ? 'on' : ''}" data-cat="${c.id}" ${state.isHost ? '' : 'disabled'}
+      aria-pressed="${selected.has(c.id)}">${c.emoji} ${esc(c.name)}</button>`).join('');
+  $('.cat-bulk').classList.toggle('hidden', !state.isHost);
+
   const n = state.players.length;
   const civils = n - s.impostors - s.mrWhite;
   let summary = `${s.rounds} manche${s.rounds > 1 ? 's' : ''} · ${civils} civil${civils > 1 ? 's' : ''}, ${s.impostors} imposteur${s.impostors > 1 ? 's' : ''}, ${s.mrWhite} Mr White`;
   if (n < 3) summary += ' — il faut au moins 3 joueurs';
   else if (civils <= s.impostors + s.mrWhite) summary += ' — trop d\'infiltrés';
+  else if (!selected.size) summary += ' — choisis au moins une catégorie';
   $('#settings-summary').textContent = summary;
 
   $('#btn-start').classList.toggle('hidden', !state.isHost);

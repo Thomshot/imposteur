@@ -43,4 +43,4 @@ npm start
 
 ## Mots
 
-Les paires de mots sont dans [`words.js`](words.js), une paire par ligne (`mot A ; mot B`). Ajoutez-en autant que vous voulez.
+Les paires de mots sont dans [`words.js`](words.js), rangées par catégorie : une ligne `# <emoji> <Nom>` commence une catégorie, puis une paire par ligne (`mot A ; mot B`). Ajoutez-en autant que vous voulez. Dans le salon, l'hôte choisit les catégories utilisées pour la partie.

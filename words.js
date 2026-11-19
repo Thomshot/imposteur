@@ -1,9 +1,9 @@
-// Banque de paires de mots : une ligne = "mot A ; mot B".
+// Banque de paires de mots par catégorie : une ligne = "mot A ; mot B".
 // Au lancement d'une manche, l'un des deux est tiré au hasard pour les civils,
 // l'autre pour les imposteurs.
 
 const RAW = `
-# Nourriture
+# 🍕 Nourriture
 Pizza ; Tarte flambée
 Croissant ; Pain au chocolat
 Baguette ; Pain de mie
@@ -73,7 +73,7 @@ Noix ; Noisette
 Amande ; Pistache
 Cacahuète ; Noix de cajou
 
-# Fruits & légumes
+# 🍎 Fruits & légumes
 Pomme ; Poire
 Orange ; Mandarine
 Citron ; Citron vert
@@ -109,7 +109,7 @@ Persil ; Coriandre
 Basilic ; Menthe
 Lentille ; Pois chiche
 
-# Boissons
+# 🥤 Boissons
 Café ; Thé
 Expresso ; Cappuccino
 Chocolat chaud ; Lait
@@ -130,7 +130,7 @@ Cocktail ; Punch
 Red Bull ; Monster
 Tisane ; Infusion
 
-# Animaux
+# 🐶 Animaux
 Chien ; Loup
 Chat ; Tigre
 Lion ; Tigre
@@ -189,7 +189,7 @@ Poisson rouge ; Carpe
 Dinosaure ; Dragon
 Licorne ; Pégase
 
-# Maison & objets
+# 🏠 Maison & objets
 Canapé ; Fauteuil
 Chaise ; Tabouret
 Table ; Bureau
@@ -263,7 +263,7 @@ Brouette ; Chariot
 Boîte aux lettres ; Interphone
 Sonnette ; Klaxon
 
-# Vêtements
+# 👕 Vêtements
 T-shirt ; Chemise
 Pull ; Sweat
 Veste ; Manteau
@@ -289,7 +289,7 @@ Tablier ; Blouse
 Uniforme ; Déguisement
 Kimono ; Kilt
 
-# Corps & santé
+# 🩺 Corps & santé
 Main ; Pied
 Doigt ; Orteil
 Bras ; Jambe
@@ -315,7 +315,7 @@ Dentiste ; Orthodontiste
 Ambulance ; Camion de pompiers
 Béquilles ; Fauteuil roulant
 
-# Métiers
+# 👷 Métiers
 Policier ; Gendarme
 Pompier ; Secouriste
 Boulanger ; Pâtissier
@@ -365,7 +365,7 @@ Chirurgien ; Anesthésiste
 Psychologue ; Psychiatre
 Nounou ; Baby-sitter
 
-# Lieux
+# 📍 Lieux
 Plage ; Piscine
 Montagne ; Colline
 Forêt ; Jungle
@@ -418,7 +418,7 @@ Cimetière ; Catacombes
 Station de ski ; Station balnéaire
 Centre commercial ; Marché
 
-# Villes & pays
+# 🗺️ Villes & pays
 Paris ; Londres
 Marseille ; Nice
 Lyon ; Bordeaux
@@ -457,7 +457,7 @@ Islande ; Groenland
 Corse ; Sardaigne
 Bretagne ; Normandie
 
-# Transports
+# 🚗 Transports
 Voiture ; Camion
 Moto ; Scooter
 Vélo ; Trottinette
@@ -481,7 +481,7 @@ Caravane ; Camping-car
 Calèche ; Carrosse
 Parachute ; Parapente
 
-# Sports & loisirs
+# ⚽ Sports & loisirs
 Football ; Rugby
 Basket ; Handball
 Tennis ; Badminton
@@ -525,7 +525,7 @@ Médaille d'or ; Trophée
 Formule 1 ; Rallye
 Tour de France ; Paris-Roubaix
 
-# Musique & arts
+# 🎸 Musique & arts
 Guitare ; Basse
 Piano ; Orgue
 Violon ; Violoncelle
@@ -557,7 +557,7 @@ Roman ; Nouvelle
 Poème ; Chanson
 Conte ; Fable
 
-# Films, séries & personnages
+# 🎬 Films, séries & personnages
 Harry Potter ; Le Seigneur des Anneaux
 Star Wars ; Star Trek
 Batman ; Superman
@@ -610,7 +610,7 @@ Netflix ; Disney+
 Oscar ; César
 Hollywood ; Bollywood
 
-# Technologie
+# 💻 Technologie
 Téléphone ; Smartphone
 Ordinateur ; Tablette
 Ordinateur portable ; PC fixe
@@ -647,7 +647,7 @@ Télécommande ; Manette
 Calculatrice ; Boulier
 GPS ; Carte routière
 
-# Nature & météo
+# 🌦️ Nature & météo
 Soleil ; Lune
 Étoile ; Planète
 Comète ; Météorite
@@ -682,7 +682,7 @@ Lever de soleil ; Coucher de soleil
 Matin ; Soir
 Nuit ; Minuit
 
-# Fêtes & événements
+# 🎉 Fêtes & événements
 Noël ; Nouvel An
 Halloween ; Carnaval
 Pâques ; Chandeleur
@@ -708,7 +708,7 @@ Barbecue ; Pique-nique
 Apéro ; Brunch
 Réveillon ; Gala
 
-# Concepts & divers
+# 💡 Concepts & divers
 Amour ; Amitié
 Rêve ; Cauchemar
 Sommeil ; Sieste
@@ -835,12 +835,676 @@ Applaudir ; Acclamer
 Bâiller ; S'étirer
 Éternuer ; Tousser
 Ronfler ; Respirer
+
+# 🏷️ Marques
+Nike ; Adidas
+Puma ; Reebok
+Converse ; Vans
+Apple ; Samsung
+McDonald's ; Burger King
+KFC ; Quick
+Coca-Cola ; Fanta
+Orangina ; Oasis
+Évian ; Vittel
+Ikea ; Conforama
+Carrefour ; Leclerc
+Lidl ; Aldi
+Renault ; Peugeot
+Ferrari ; Lamborghini
+BMW ; Mercedes
+Tesla ; Toyota
+Zara ; H&M
+Lego ; Playmobil
+Haribo ; Carambar
+Rolex ; Swatch
+Louis Vuitton ; Chanel
+Gucci ; Prada
+Decathlon ; Intersport
+Fnac ; Darty
+Danone ; Yoplait
+Nesquik ; Ricoré
+Chocapic ; Trésor
+Bic ; Stabilo
+Ray-Ban ; Oakley
+Uber ; BlaBlaCar
+Starbucks ; Columbus Café
+Kinder Bueno ; Kinder Surprise
+Oreo ; Prince
+Pringles ; Curly
+Red Bull ; Monster
+Air France ; Ryanair
+SNCF ; RATP
+Leboncoin ; Vinted
+Doliprane ; Efferalgan
+Nutella ; Ovomaltine
+
+# 🎮 Jeux vidéo
+Mario Kart ; Mario Party
+Minecraft ; Roblox
+Fortnite ; Apex Legends
+Call of Duty ; Battlefield
+FIFA ; PES
+Pokémon ; Digimon
+Tetris ; Candy Crush
+Pac-Man ; Space Invaders
+GTA ; Red Dead Redemption
+Les Sims ; Animal Crossing
+League of Legends ; Dota
+Among Us ; Loup-garou
+Clash of Clans ; Clash Royale
+Fall Guys ; Stumble Guys
+Overwatch ; Valorant
+Counter-Strike ; Rainbow Six
+Skyrim ; The Witcher
+Dark Souls ; Elden Ring
+Street Fighter ; Tekken
+Smash Bros ; Brawlhalla
+Kirby ; Yoshi
+Donkey Kong ; Bowser
+Lara Croft ; Nathan Drake
+Angry Birds ; Flappy Bird
+Subway Surfers ; Temple Run
+Wii ; Nintendo DS
+Rocket League ; FIFA
+Steve ; Creeper
+Pokéball ; Master Ball
+Boss ; Monstre
+Niveau ; Monde
+Sauvegarde ; Checkpoint
+Point de vie ; Bouclier
+Speedrun ; Tournoi
+Streamer ; YouTubeur
+Casque gamer ; Micro-casque
+Borne d'arcade ; Flipper
+Multijoueur ; Coopération
+Easter egg ; Code de triche
+Just Dance ; Guitar Hero
+
+# 📺 Dessins animés & mangas
+Goku ; Vegeta
+Luffy ; Zoro
+Naruto ; Sasuke
+Tom ; Jerry
+Dingo ; Pluto
+Bugs Bunny ; Daffy Duck
+Homer ; Bart
+Peppa Pig ; T'choupi
+Dora ; Diego
+Titeuf ; Le Petit Nicolas
+Tintin ; Milou
+Nemo ; Dory
+Woody ; Buzz l'Éclair
+Elsa ; Anna
+Ariel ; Vaiana
+Aladdin ; Jasmine
+Simba ; Mufasa
+Totoro ; Ponyo
+Yu-Gi-Oh ; Pokémon
+L'Attaque des Titans ; Demon Slayer
+Death Note ; One Punch Man
+Gru ; Minion
+Garfield ; Snoopy
+Winnie l'ourson ; Porcinet
+Oui-Oui ; Babar
+Petit Ours Brun ; Caillou
+Miraculous ; Totally Spies
+Pat'Patrouille ; Les Pyjamasques
+Lucky Luke ; Les Dalton
+Gaston Lagaffe ; Boule et Bill
+Anime ; Dessin animé
+Cars ; Planes
+Ratatouille ; Le Chat Potté
+Kung Fu Panda ; Madagascar
+Les Indestructibles ; Les Mondes de Ralph
+Vice-Versa ; Coco
+Stitch ; Lilo
+Shrek ; Fiona
+Scrat ; Sid
+Inspecteur Gadget ; Inspecteur Clouseau
+
+# ✏️ École & bureau
+Stylo ; Crayon
+Gomme ; Effaceur
+Règle ; Équerre
+Compas ; Rapporteur
+Cahier ; Classeur
+Trousse ; Cartable
+Tableau noir ; Tableau blanc
+Craie ; Feutre
+Agrafeuse ; Trombone
+Colle ; Scotch
+Ciseaux ; Cutter
+Surligneur ; Marqueur
+Dictionnaire ; Encyclopédie
+Manuel ; Cahier d'exercices
+Dictée ; Rédaction
+Interro ; Contrôle
+Devoirs ; Exposé
+Récréation ; Cantine
+Professeur ; Instituteur
+Proviseur ; Principal
+Collège ; Lycée
+Maternelle ; Primaire
+Université ; École de commerce
+Bulletin ; Carnet de notes
+Heure de colle ; Exclusion
+Délégué ; Président
+Réunion ; Visioconférence
+Bureau ; Open space
+Patron ; Manager
+Stagiaire ; Apprenti
+Salaire ; Prime
+CV ; Lettre de motivation
+Entretien ; Rendez-vous
+Post-it ; Mémo
+Photocopieuse ; Imprimante
+Machine à café ; Fontaine à eau
+Télétravail ; Congé
+Lundi matin ; Vendredi soir
+PowerPoint ; Excel
+Retraite ; Vacances
+
+# 🌍 Cuisine du monde
+Sushi ; Sashimi
+Ramen ; Pho
+Pad thaï ; Nouilles sautées
+Nem ; Rouleau de printemps
+Dim sum ; Ravioli
+Curry ; Tikka masala
+Naan ; Chapati
+Tajine ; Couscous
+Falafel ; Houmous
+Shawarma ; Kebab
+Burrito ; Fajitas
+Nachos ; Tortilla
+Guacamole ; Salsa
+Chili con carne ; Bolognaise
+Pizza margherita ; Pizza 4 fromages
+Risotto ; Paella
+Carbonara ; Bolognaise
+Gnocchi ; Raviolis
+Moussaka ; Lasagnes
+Feta ; Mozzarella
+Bagel ; Muffin anglais
+Fish and chips ; Nuggets
+Hot pot ; Fondue chinoise
+Bibimbap ; Riz cantonais
+Poké bowl ; Chirashi
+Churros ; Beignet
+Baklava ; Loukoum
+Strudel ; Tarte aux pommes
+Bretzel ; Croissant
+Cassoulet ; Choucroute
+Bœuf bourguignon ; Pot-au-feu
+Blanquette ; Fricassée
+Tartiflette ; Raclette
+Bouillabaisse ; Soupe de poisson
+Ceviche ; Tartare
+Samoussa ; Accra
+Mafé ; Yassa
+Poutine ; Frites
+Pastel de nata ; Flan
+Gyoza ; Raviolis vapeur
+
+# 🐉 Mythologie & fantastique
+Dragon ; Dinosaure
+Licorne ; Pégase
+Phénix ; Aigle
+Minotaure ; Centaure
+Cyclope ; Géant
+Méduse ; Sirène
+Hydre ; Serpent de mer
+Zeus ; Poséidon
+Hadès ; Diable
+Athéna ; Aphrodite
+Hercule ; Achille
+Thor ; Odin
+Loki ; Joker
+Anubis ; Râ
+Ange ; Démon
+Loup-garou ; Vampire
+Momie ; Zombie
+Gobelin ; Gnome
+Nain ; Hobbit
+Golem ; Robot
+Génie ; Fée
+Sorcier ; Druide
+Baguette magique ; Bâton magique
+Potion ; Élixir
+Sort ; Malédiction
+Chaudron ; Marmite
+Balai volant ; Tapis volant
+Boule de cristal ; Miroir magique
+Atlantide ; Eldorado
+Olympe ; Paradis
+Excalibur ; Épée de légende
+Merlin ; Gandalf
+Yéti ; Bigfoot
+Kraken ; Calamar géant
+Monstre du Loch Ness ; Serpent de mer
+Fantôme ; Esprit
+Extraterrestre ; Martien
+Soucoupe volante ; OVNI
+Super-pouvoir ; Magie
+Chevalier ; Paladin
+
+# 🏰 Histoire
+Roi ; Empereur
+Reine ; Princesse
+Chevalier ; Mousquetaire
+Château fort ; Palais
+Pharaon ; Empereur romain
+Pyramide ; Sphinx
+Gladiateur ; Soldat romain
+Viking ; Pirate
+Samouraï ; Ninja
+Napoléon ; Louis XIV
+Jules César ; Cléopâtre
+Jeanne d'Arc ; Marie-Antoinette
+Charlemagne ; Clovis
+Préhistoire ; Antiquité
+Moyen Âge ; Renaissance
+Révolution ; Révolte
+Guillotine ; Échafaud
+Bastille ; Prison
+Armure ; Cotte de mailles
+Épée ; Lance
+Arc ; Arbalète
+Catapulte ; Canon
+Caverne ; Grotte
+Homme de Cro-Magnon ; Néandertalien
+Mammouth ; Mammouth laineux
+Momie ; Sarcophage
+Colisée ; Arène
+Trésor ; Butin
+Corsaire ; Flibustier
+Explorateur ; Conquistador
+Christophe Colomb ; Magellan
+Galion ; Caravelle
+Tranchée ; Bunker
+Résistant ; Espion
+Paysan ; Serf
+Seigneur ; Baron
+Duel ; Bataille
+Couronne ; Diadème
+Trône ; Sceptre
+Parchemin ; Papyrus
+
+# 🏖️ Plage & vacances
+Plage ; Piscine
+Crème solaire ; Après-soleil
+Parasol ; Parapluie
+Serviette de plage ; Paréo
+Maillot de bain ; Bikini
+Tongs ; Sandales
+Lunettes de soleil ; Lunettes de plongée
+Château de sable ; Pâté de sable
+Seau ; Pelle
+Bouée ; Brassards
+Matelas gonflable ; Bouée canard
+Pédalo ; Kayak
+Jet-ski ; Bateau à moteur
+Coup de soleil ; Bronzage
+Glacier ; Marchand de beignets
+Camping ; Hôtel
+Tente ; Camping-car
+Valise ; Sac à dos
+Passeport ; Carte d'identité
+Billet d'avion ; Billet de train
+Carte postale ; Souvenir
+Croisière ; Voyage organisé
+Club de vacances ; Colonie de vacances
+Animateur ; Moniteur
+Station de ski ; Station balnéaire
+Télésiège ; Téléphérique
+Chalet ; Refuge
+Plongée ; Snorkeling
+Sieste ; Grasse matinée
+Apéro ; Barbecue
+Road trip ; Tour du monde
+Guide touristique ; Carte
+Aéroport ; Gare
+Jet lag ; Mal des transports
+Île ; Presqu'île
+Cocotier ; Hamac
+Cocktail ; Jus de fruits
+Mer ; Océan
+Lac ; Rivière
+Randonnée ; Balade
+
+# 🐞 Insectes & petites bêtes
+Abeille ; Guêpe
+Frelon ; Bourdon
+Fourmi ; Termite
+Mouche ; Moustique
+Papillon ; Mite
+Chenille ; Ver de terre
+Coccinelle ; Scarabée
+Araignée ; Scorpion
+Sauterelle ; Criquet
+Grillon ; Cigale
+Libellule ; Demoiselle
+Escargot ; Limace
+Puce ; Pou
+Tique ; Punaise
+Cafard ; Blatte
+Mille-pattes ; Scolopendre
+Luciole ; Ver luisant
+Mante religieuse ; Phasme
+Toile d'araignée ; Ruche
+Cocon ; Chrysalide
+Larve ; Asticot
+Sangsue ; Ver
+Fourmilière ; Termitière
+Piqûre ; Morsure
+Miel ; Cire
+Reine ; Ouvrière
+Antenne ; Patte
+Tarentule ; Veuve noire
+Hanneton ; Lucane
+Taon ; Moucheron
+
+# 🌊 Mer & océan
+Requin ; Dauphin
+Baleine ; Orque
+Poulpe ; Calamar
+Méduse ; Anémone
+Étoile de mer ; Oursin
+Crabe ; Homard
+Hippocampe ; Poisson-clown
+Tortue de mer ; Tortue
+Phoque ; Otarie
+Morse ; Lion de mer
+Raie ; Requin-marteau
+Corail ; Algue
+Sous-marin ; Bathyscaphe
+Plongeur ; Scaphandrier
+Bateau ; Navire
+Voilier ; Catamaran
+Phare ; Bouée
+Port ; Quai
+Ancre ; Gouvernail
+Capitaine ; Matelot
+Pirate ; Corsaire
+Île déserte ; Atoll
+Épave ; Naufrage
+Marée haute ; Marée basse
+Tsunami ; Raz-de-marée
+Sirène ; Triton
+Filet de pêche ; Canne à pêche
+Mouette ; Goéland
+Pélican ; Albatros
+Iceberg ; Banquise
+
+# 🎲 Jeux & jouets
+Poupée ; Barbie
+Peluche ; Doudou
+Ours en peluche ; Lapin en peluche
+Petite voiture ; Voiture télécommandée
+Train électrique ; Circuit
+Lego ; Kapla
+Toupie ; Yo-yo
+Cerf-volant ; Drone
+Billes ; Osselets
+Corde à sauter ; Élastique
+Trottinette ; Skateboard
+Vélo ; Tricycle
+Pâte à modeler ; Slime
+Puzzle ; Casse-tête
+Rubik's Cube ; Taquin
+Dé ; Jeton
+Jeu de cartes ; Jeu de l'oie
+Scrabble ; Boggle
+Trivial Pursuit ; Time's Up
+Jenga ; Mikado
+Dobble ; Uno
+Puissance 4 ; Morpion
+Bataille navale ; Mastermind
+Pictionary ; Dessiner c'est gagné
+Loup-garou ; Mafia
+Risk ; Stratego
+Catan ; Carcassonne
+Dixit ; Codenames
+Action ou vérité ; Ni oui ni non
+1, 2, 3 soleil ; Jacques a dit
+Marelle ; Saute-mouton
+Pistolet à eau ; Bombe à eau
+Bulles de savon ; Ballon
+Pogo stick ; Trampoline
+Kinder Surprise ; Œuf de Pâques
+Tamagotchi ; Furby
+Game Boy ; Tamagotchi
+Hula hoop ; Diabolo
+Domino ; Mah-jong
+Cartes Pokémon ; Panini
+
+# 🔨 Bricolage & jardin
+Marteau ; Maillet
+Tournevis ; Clé à molette
+Perceuse ; Visseuse
+Scie ; Hache
+Clou ; Vis
+Écrou ; Boulon
+Pince ; Tenaille
+Mètre ; Niveau à bulle
+Pinceau ; Rouleau
+Peinture ; Vernis
+Papier peint ; Crépi
+Ponceuse ; Lime
+Échelle ; Escabeau
+Brouette ; Diable
+Tondeuse ; Débroussailleuse
+Râteau ; Pelle
+Pioche ; Bêche
+Arrosoir ; Tuyau d'arrosage
+Sécateur ; Taille-haie
+Graine ; Bulbe
+Pot de fleurs ; Jardinière
+Serre ; Véranda
+Potager ; Verger
+Compost ; Engrais
+Haie ; Clôture
+Cabane ; Abri de jardin
+Gazon ; Pelouse
+Mauvaise herbe ; Ortie
+Épouvantail ; Nain de jardin
+Ruban adhésif ; Chatterton
+Colle forte ; Silicone
+Ciment ; Plâtre
+Brique ; Parpaing
+Carrelage ; Parquet
+Fusible ; Disjoncteur
+Ampoule ; Néon
+Rallonge ; Multiprise
+Boîte à outils ; Établi
+Gants de jardin ; Gants de ménage
+Tronçonneuse ; Scie sauteuse
+
+# 🚀 Sciences & espace
+Astronaute ; Cosmonaute
+Fusée ; Navette spatiale
+Satellite ; Station spatiale
+Télescope ; Microscope
+Mars ; Jupiter
+Saturne ; Uranus
+Terre ; Lune
+Galaxie ; Voie lactée
+Trou noir ; Supernova
+Big Bang ; Explosion
+Astéroïde ; Comète
+Gravité ; Apesanteur
+Atome ; Molécule
+Électron ; Proton
+ADN ; Cellule
+Virus ; Bactérie
+Laboratoire ; Usine
+Scientifique ; Inventeur
+Einstein ; Newton
+Expérience ; Test
+Aimant ; Boussole
+Électricité ; Magnétisme
+Oxygène ; Hydrogène
+Volcan ; Geyser
+Fossile ; Squelette
+Dinosaure ; Mammouth
+T-Rex ; Vélociraptor
+Éprouvette ; Bécher
+Thermomètre ; Baromètre
+Loupe ; Jumelles
+Calcul ; Équation
+Pythagore ; Thalès
+Laser ; Lampe torche
+Panneau solaire ; Éolienne
+Nucléaire ; Charbon
+Évolution ; Mutation
+Cerveau ; Ordinateur
+Clonage ; Jumeaux
+Sonde ; Rover
+Éclipse ; Pleine lune
+
+# 🗼 Monuments & lieux célèbres
+Tour Eiffel ; Tour de Pise
+Arc de Triomphe ; Porte de Brandebourg
+Notre-Dame ; Sacré-Cœur
+Louvre ; Musée d'Orsay
+Versailles ; Chambord
+Mont-Saint-Michel ; Saint-Malo
+Statue de la Liberté ; Christ Rédempteur
+Big Ben ; Tower Bridge
+Colisée ; Panthéon
+Pyramides de Gizeh ; Sphinx
+Taj Mahal ; Angkor
+Grande Muraille de Chine ; Cité interdite
+Machu Picchu ; Chichén Itzá
+Stonehenge ; Menhirs de Carnac
+Sagrada Família ; Alhambra
+Empire State Building ; Burj Khalifa
+Golden Gate ; Pont de Brooklyn
+Times Square ; Champs-Élysées
+Disneyland ; Parc Astérix
+Las Vegas ; Monaco
+Hollywood ; Broadway
+Mont Blanc ; Everest
+Sahara ; Désert de Gobi
+Amazonie ; Jungle
+Niagara ; Chutes Victoria
+Grand Canyon ; Gorges du Verdon
+Venise ; Amsterdam
+Kremlin ; Maison Blanche
+Vatican ; La Mecque
+Opéra de Sydney ; Opéra Garnier
+Acropole ; Parthénon
+Île de Pâques ; Tahiti
+Pôle Nord ; Pôle Sud
+Atomium ; Manneken-Pis
+Tour de Londres ; Tour Montparnasse
+Central Park ; Jardin du Luxembourg
+Pont du Gard ; Aqueduc
+Petra ; Pyramides
+Château de Neuschwanstein ; Château de la Belle au bois dormant
+Mont Fuji ; Kilimandjaro
+
+# 💄 Mode & beauté
+Maquillage ; Déguisement
+Rouge à lèvres ; Gloss
+Mascara ; Eye-liner
+Fond de teint ; Poudre
+Vernis à ongles ; Faux ongles
+Parfum ; Déodorant
+Crème hydratante ; Lait corporel
+Shampooing ; Après-shampooing
+Gel douche ; Savon
+Brosse à cheveux ; Peigne
+Sèche-cheveux ; Lisseur
+Fer à friser ; Bigoudi
+Coiffeur ; Barbier
+Coupe au bol ; Coupe en brosse
+Chignon ; Queue de cheval
+Tresse ; Natte
+Frange ; Mèche
+Teinture ; Balayage
+Barbe ; Moustache
+Rasoir ; Tondeuse
+Épilation ; Rasage
+Manucure ; Pédicure
+Masque de beauté ; Gommage
+Tatouage ; Piercing
+Boucles d'oreilles ; Collier
+Bague ; Bracelet
+Montre ; Bijou
+Sac à main ; Pochette
+Défilé ; Shooting photo
+Mannequin ; Influenceuse
+Styliste ; Couturier
+Haute couture ; Prêt-à-porter
+Soldes ; Black Friday
+Friperie ; Vide-dressing
+Talons aiguilles ; Escarpins
+Lunettes ; Lentilles
+Perruque ; Extension
+Spa ; Hammam
+Sauna ; Jacuzzi
+Selfie ; Filtre
+
+# 😂 Émotions & personnalités
+Joie ; Bonheur
+Tristesse ; Mélancolie
+Colère ; Rage
+Peur ; Angoisse
+Surprise ; Choc
+Jalousie ; Envie
+Honte ; Gêne
+Fierté ; Orgueil
+Ennui ; Fatigue
+Stress ; Pression
+Rire ; Sourire
+Pleurer ; Sangloter
+Crier ; Hurler
+Bisou ; Câlin
+Coup de foudre ; Crush
+Rupture ; Divorce
+Dispute ; Bagarre
+Excuse ; Pardon
+Mensonge ; Secret
+Rumeur ; Potin
+Râleur ; Grincheux
+Optimiste ; Rêveur
+Pessimiste ; Réaliste
+Généreux ; Gentil
+Radin ; Égoïste
+Bavard ; Commère
+Maladroit ; Distrait
+Têtu ; Borné
+Courageux ; Héros
+Peureux ; Froussard
+Menteur ; Tricheur
+Rigolo ; Clown
+Sérieux ; Sévère
+Patient ; Calme
+Curieux ; Fouineur
+Romantique ; Charmeur
+Paresseux ; Flemmard
+Sportif ; Athlète
+Gourmet ; Gourmand
+Nostalgie ; Souvenir
 `;
 
-const WORD_PAIRS = RAW.split('\n')
-  .map((line) => line.trim())
-  .filter((line) => line && !line.startsWith('#'))
-  .map((line) => line.split(';').map((w) => w.trim()))
-  .filter((pair) => pair.length === 2 && pair[0] && pair[1] && pair[0] !== pair[1]);
+// "# <emoji> <Nom>" démarre une catégorie
+const CATEGORIES = [];
+for (const raw of RAW.split('\n')) {
+  const line = raw.trim();
+  if (!line) continue;
+  if (line.startsWith('#')) {
+    const [emoji, ...rest] = line.slice(1).trim().split(' ');
+    const name = rest.join(' ');
+    const id = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    CATEGORIES.push({ id, name, emoji, pairs: [] });
+    continue;
+  }
+  const pair = line.split(';').map((w) => w.trim());
+  if (pair.length === 2 && pair[0] && pair[1] && pair[0] !== pair[1] && CATEGORIES.length) {
+    CATEGORIES[CATEGORIES.length - 1].pairs.push(pair);
+  }
+}
 
-module.exports = WORD_PAIRS;
+module.exports = { CATEGORIES };
