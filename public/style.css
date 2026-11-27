@@ -213,5 +213,6 @@ button.full, .narrow > button { width: 100%; margin-top: 12px; }
 .word-card .peek-content { display: none; }
 .word-card.peeking .peek-content { display: block; }
 .word-card.peeking .peek-mask { display: none; }
-.peek-btn { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.word-card:has(.peek-mask) { cursor: pointer; }
+.peek-btn { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .word-card.peeking .peek-btn { background: var(--accent); color: #fff; }

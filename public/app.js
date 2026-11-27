@@ -272,28 +272,27 @@ function renderWordCard() {
     ? `<div class="label">Tu es</div><div class="word">🎩 Mr White</div><div class="role">Tu n'as pas de mot : écoute et bluffe !</div>`
     : `<div class="label">Ton mot</div><div class="word">${esc(me.word)}</div>${roleLine}`;
 
-  if (state.phase === 'reveal' || state.phase === 'end') {
+  if (state.phase === 'end') {
     el.innerHTML = content;
+    el.classList.remove('peeking');
+    el.onclick = null;
     return;
   }
-  // mot masqué : visible uniquement tant que le bouton est maintenu
+  // mot masqué : un clic l'affiche, un autre clic le cache
   el.innerHTML = `<div class="peek-content">${content}</div>
     <div class="peek-mask"><div class="label">Ton mot est masqué</div><div class="masked">• • • • •</div></div>
-    <button class="small peek-btn" id="btn-peek">👁️ Maintenir pour voir mon mot</button>`;
+    <button class="small peek-btn" id="btn-peek">${peeking ? '🙈 Cacher mon mot' : '👁️ Cliquer pour voir mon mot'}</button>`;
   el.classList.toggle('peeking', peeking);
-  const peekBtn = $('#btn-peek');
-  peekBtn.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    setPeeking(true);
-  });
-  peekBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+  el.onclick = () => setPeeking(!peeking);
 }
 
 function setPeeking(on) {
   peeking = on;
   $('#word-card').classList.toggle('peeking', on);
+  const btn = $('#btn-peek');
+  if (btn) btn.textContent = on ? '🙈 Cacher mon mot' : '👁️ Cliquer pour voir mon mot';
 }
-for (const ev of ['pointerup', 'pointercancel', 'blur']) window.addEventListener(ev, () => peeking && setPeeking(false));
+window.addEventListener('blur', () => peeking && setPeeking(false));
 document.addEventListener('visibilitychange', () => peeking && setPeeking(false));
 
 function renderGamePlayers() {
